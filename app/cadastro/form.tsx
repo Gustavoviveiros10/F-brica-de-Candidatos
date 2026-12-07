@@ -5,11 +5,12 @@ import { cadastrar } from "./actions";
 import { BotaoEnviar } from "@/components/botao-enviar";
 import { CamposEmpresa } from "@/components/campos-empresa";
 
-export function FormCadastro() {
+export function FormCadastro({ proximo }: { proximo?: string | null }) {
   const [estado, acao] = useActionState(cadastrar, null);
   if (estado?.ok) return <div className="form-ok" style={{ marginTop: 24 }} role="status">{estado.ok}</div>;
   return (
     <form action={acao}>
+      {proximo && <input type="hidden" name="proximo" value={proximo} />}
       {estado?.erro && <div className="form-erro" role="alert">{estado.erro}</div>}
       <div className="field">
         <label htmlFor="su-nome">Seu nome</label>

@@ -13,12 +13,16 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
   if (senha.length < 8) return { erro: "A senha precisa ter pelo menos 8 caracteres." };
   if (form.get("termos") !== "on") return { erro: "Aceite os termos de uso e a política de privacidade." };
 
+  // Vindo da vitrine da home: depois da conta criada, abre a busca na mesma região.
+  const proximoForm = String(form.get("proximo") ?? "");
+  const proximo = /^\/app\/busca(\?[\w=&%.-]*)?$/.test(proximoForm) ? proximoForm : "/app";
+
   const supabase = await supabaseServer();
   const { data, error } = await supabase.auth.signUp({
     email,
     password: senha,
     options: {
-      emailRedirectTo: `${await origemSite()}/auth/callback?next=/app`,
+      emailRedirectTo: `${await origemSite()}/auth/callback?next=${encodeURIComponent(proximo)}`,
       // Guardado no usuário para concluir o cadastro depois da confirmação do e-mail.
       data: { ...dados, termos_aceitos_em: new Date().toISOString() },
     },
@@ -39,5 +43,5 @@ export async function cadastrar(_: EstadoForm, form: FormData): Promise<EstadoFo
     return { ok: `Enviamos um link de confirmação para ${email}. Clique nele para ativar a conta.` };
   }
   const erro = await criarEmpresa(dados);
-  redirect(erro ? "/completar-cadastro" : "/app?bemvindo=1");
+  redirect(erro ? "/completar-cadastro" : proximo === "/app" ? "/app?bemvindo=1" : proximo);
 }
