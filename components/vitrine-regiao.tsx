@@ -13,39 +13,18 @@ import {
 
 // Vitrine da home (aba empresa): o visitante digita o CEP, escolhe o raio e vê quem está na região.
 // Sem login e sem contato: "Liberar contato" leva ao cadastro com os 2 contatos grátis.
-// A home é HTML estático: o formulário entra em #vitrine-form e os resultados em #vitrine-home.
-// Variantes (layout em escolha): a = busca no topo, b = seção própria, c = faixa azul com grade.
-
-export type VarianteVitrine = "a" | "b" | "c";
+// A home é HTML estático: a seção entra no espaço <div id="vitrine-home">.
+// Layout escolhido pelo Gustavo (2026-12-07): B "seção própria" (formulário à esquerda, lista à direita).
 
 type Ok = Extract<RespostaVitrine, { ok: true }>;
 
 const quando = (dias: number) => (dias <= 0 ? "hoje" : dias === 1 ? "ontem" : `há ${dias} dias`);
 
-function Cartao({ p, href, compacto }: { p: ProfissionalVitrine; href: string; compacto?: boolean }) {
+function Cartao({ p, href }: { p: ProfissionalVitrine; href: string }) {
   const t = TEMPERATURAS[p.temperatura] ?? TEMPERATURAS.frio;
   const chips = [...(p.habilidades ?? []).slice(0, 3), ...(p.cursos ?? []).slice(0, 2)];
   const disp = p.disponibilidade === "imediata" ? <b className="avail-now">Imediata</b> : `Em ${DISPONIBILIDADES[p.disponibilidade] ?? p.disponibilidade}`;
 
-  if (compacto)
-    return (
-      <div className="vt-card">
-        <div className="vt-card-topo">
-          <AvatarInicial nome={p.funcao} temperatura={p.temperatura} />
-          <div>
-            <b>{p.funcao}</b>
-            <small><Icon name="pin" />{p.cidade}/{p.uf} · {p.distancia_km} km</small>
-          </div>
-        </div>
-        <div className="vt-card-meta">
-          <span className={`chip ${t.classe}`} title={t.dica}><Icon name="flame" />{t.rotulo}</span>
-          <span><Icon name="briefcase" />{experiencia(p.experiencia_anos)}</span>
-          <span><Icon name="clock" />{disp}</span>
-        </div>
-        {chips.length > 0 && <div className="chips">{chips.map((s) => <span key={s} className="chip chip-brand">{s}</span>)}</div>}
-        <Link className="btn btn-primary btn-sm vt-card-btn" href={href}><Icon name="unlock" /> Liberar contato</Link>
-      </div>
-    );
 
   return (
     <div className="cand">
@@ -72,20 +51,20 @@ function Cartao({ p, href, compacto }: { p: ProfissionalVitrine; href: string; c
   );
 }
 
-function Formulario({ variante, cep, setCep, raio, setRaio, area, setArea, buscar, carregando }: {
-  variante: VarianteVitrine; cep: string; setCep: (v: string) => void; raio: number; setRaio: (v: number) => void;
+function Formulario({ cep, setCep, raio, setRaio, area, setArea, buscar, carregando }: {
+  cep: string; setCep: (v: string) => void; raio: number; setRaio: (v: number) => void;
   area: string; setArea: (v: string) => void; buscar: () => void; carregando: boolean;
 }) {
   return (
-    <form className={`vt-form vt-form-${variante}`} onSubmit={(e) => { e.preventDefault(); buscar(); }}>
+    <form className="vt-form" onSubmit={(e) => { e.preventDefault(); buscar(); }}>
       <div className="vt-campo vt-cep">
-        <label htmlFor={`vt-cep-${variante}`}>CEP da sua empresa</label>
-        <input id={`vt-cep-${variante}`} className="input" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000"
+        <label htmlFor={"vt-cep"}>CEP da sua empresa</label>
+        <input id={"vt-cep"} className="input" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000"
           value={mascaraCep(cep)} onChange={(e) => setCep(limparCep(e.target.value))} maxLength={9} required />
       </div>
       <div className="vt-campo vt-raio">
-        <span className="vt-rotulo" id={`vt-raio-${variante}`}>Distância</span>
-        <div className="vt-raios" role="radiogroup" aria-labelledby={`vt-raio-${variante}`}>
+        <span className="vt-rotulo" id={"vt-raio"}>Distância</span>
+        <div className="vt-raios" role="radiogroup" aria-labelledby={"vt-raio"}>
           {RAIOS_VITRINE.map((r) => (
             <button key={r} type="button" role="radio" aria-checked={raio === r} className={raio === r ? "on" : ""} onClick={() => setRaio(r)}>
               {r} km
@@ -94,12 +73,12 @@ function Formulario({ variante, cep, setCep, raio, setRaio, area, setArea, busca
         </div>
       </div>
       <div className="vt-campo vt-area">
-        <label htmlFor={`vt-area-${variante}`}>Área</label>
-        <select id={`vt-area-${variante}`} className="input" value={area} onChange={(e) => setArea(e.target.value)}>
+        <label htmlFor={"vt-area"}>Área</label>
+        <select id={"vt-area"} className="input" value={area} onChange={(e) => setArea(e.target.value)}>
           {AREAS_VITRINE.map((a) => <option key={a.valor} value={a.valor}>{a.rotulo}</option>)}
         </select>
       </div>
-      <button className={`btn btn-primary ${variante === "a" ? "btn-lg" : ""} vt-buscar`} disabled={carregando || cep.length !== 8}>
+      <button className="btn btn-primary vt-buscar" disabled={carregando || cep.length !== 8}>
         {carregando ? "Buscando..." : "Ver profissionais"}
         {!carregando && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
       </button>
@@ -107,7 +86,7 @@ function Formulario({ variante, cep, setCep, raio, setRaio, area, setArea, busca
   );
 }
 
-function Resultados({ variante, r, erro, carregando }: { variante: VarianteVitrine; r: Ok | null; erro: string | null; carregando: boolean }) {
+function Resultados({ r, erro, carregando }: { r: Ok | null; erro: string | null; carregando: boolean }) {
   if (erro) return <div className="lock-box vt-aviso" role="alert"><Icon name="alert" /><div>{erro}</div></div>;
   if (!r) return carregando ? <div className="vt-carregando" aria-live="polite">Buscando profissionais na região...</div> : null;
 
@@ -122,7 +101,7 @@ function Resultados({ variante, r, erro, carregando }: { variante: VarianteVitri
     );
 
   return (
-    <div className={`vt-res vt-res-${variante}`} aria-live="polite">
+    <div className="vt-res" aria-live="polite">
       <div className="vt-res-h">
         <div>
           <b className="vt-total">{r.total.toLocaleString("pt-BR")} {plural}</b>
@@ -130,9 +109,9 @@ function Resultados({ variante, r, erro, carregando }: { variante: VarianteVitri
         </div>
         <span className="vt-ordem">Mais quentes e mais perto primeiro</span>
       </div>
-      <div className={variante === "c" ? "vt-grade" : "vt-lista"}>
+      <div className="vt-lista">
         {r.itens.map((p, i) => (
-          <Cartao key={i} p={p} compacto={variante === "c"}
+          <Cartao key={i} p={p}
             href={linkCadastroVitrine({ cidadeId: r.cidade.id, raio: r.raio, area: r.area, funcao: p.funcao, cidade: `${p.cidade}/${p.uf}` })} />
         ))}
       </div>
@@ -151,8 +130,8 @@ function Resultados({ variante, r, erro, carregando }: { variante: VarianteVitri
   );
 }
 
-export function VitrineRegiao({ variante = "b" }: { variante?: VarianteVitrine }) {
-  const [alvos, setAlvos] = useState<{ form: HTMLElement | null; res: HTMLElement | null }>({ form: null, res: null });
+export function VitrineRegiao() {
+  const [alvo, setAlvo] = useState<HTMLElement | null>(null);
   const [cep, setCep] = useState("");
   const [raio, setRaio] = useState<number>(25);
   const [area, setArea] = useState("");
@@ -160,7 +139,7 @@ export function VitrineRegiao({ variante = "b" }: { variante?: VarianteVitrine }
   const [erro, setErro] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
 
-  useEffect(() => setAlvos({ form: document.getElementById("vitrine-form"), res: document.getElementById("vitrine-home") }), []);
+  useEffect(() => setAlvo(document.getElementById("vitrine-home")), []);
 
   const buscar = async (novo?: { raio?: number; area?: string }) => {
     if (cep.length !== 8) return;
@@ -183,28 +162,11 @@ export function VitrineRegiao({ variante = "b" }: { variante?: VarianteVitrine }
   const trocarRaio = (v: number) => { setRaio(v); if (r) buscar({ raio: v }); };
   const trocarArea = (v: string) => { setArea(v); if (r) buscar({ area: v }); };
 
-  const form = <Formulario variante={variante} cep={cep} setCep={setCep} raio={raio} setRaio={trocarRaio} area={area} setArea={trocarArea} buscar={() => buscar()} carregando={carregando} />;
-  const res = <Resultados variante={variante} r={r} erro={erro} carregando={carregando} />;
+  const form = <Formulario cep={cep} setCep={setCep} raio={raio} setRaio={trocarRaio} area={area} setArea={trocarArea} buscar={() => buscar()} carregando={carregando} />;
+  const res = <Resultados r={r} erro={erro} carregando={carregando} />;
 
-  if (variante === "a")
-    return (
-      <>
-        {alvos.form && createPortal(form, alvos.form)}
-        {alvos.res && (r || erro) && createPortal(<section className="section vt-sec vt-sec-a"><div className="wrap">{res}</div></section>, alvos.res)}
-      </>
-    );
-
-  if (!alvos.res) return null;
+  if (!alvo) return null;
   return createPortal(
-    variante === "c" ? (
-      <section className="vt-sec vt-sec-c">
-        <div className="vt-faixa"><div className="wrap">
-          <div className="vt-cab"><span className="dif-kicker">Antes de criar a conta</span><h2>Veja quem está perto da sua empresa</h2></div>
-          {form}
-        </div></div>
-        {(r || erro || carregando) && <div className="wrap vt-c-res">{res}</div>}
-      </section>
-    ) : (
       <section className="section vt-sec vt-sec-b" id="perto">
         <div className="wrap vt-b-grid">
           <div className="vt-b-lado">
@@ -223,8 +185,7 @@ export function VitrineRegiao({ variante = "b" }: { variante?: VarianteVitrine }
             )}
           </div>
         </div>
-      </section>
-    ),
-    alvos.res,
+      </section>,
+    alvo,
   );
 }
