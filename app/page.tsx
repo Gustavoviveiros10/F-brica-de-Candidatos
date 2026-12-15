@@ -1,15 +1,13 @@
-import { HOME_HTML } from "@/lib/content/home";
-import { MovimentoHome } from "@/components/movimento-home";
-import { ReguaHome } from "@/components/regua-home";
-import { VitrineRegiao } from "@/components/vitrine-regiao";
+import { Inicio } from "@/components/inicio";
+import "./inicio.css";
 
+export const metadata = {
+  title: "Fábrica de Candidatos · Talentos sob demanda",
+  description:
+    "Empresas encontram profissionais da indústria e da logística perto da fábrica. Profissionais se cadastram grátis e são chamados no WhatsApp.",
+};
+
+// Página inicial: só a escolha entre empresa (/empresas) e candidato (/sou-profissional).
 export default function Home() {
-  return (
-    <>
-      <div dangerouslySetInnerHTML={{ __html: HOME_HTML }} />
-      <MovimentoHome />
-      <ReguaHome />
-      <VitrineRegiao />
-    </>
-  );
+  return <Inicio layout="b" />;
 }

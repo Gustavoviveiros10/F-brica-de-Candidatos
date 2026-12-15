@@ -1,0 +1,101 @@
+/* Página inicial (escolha empresa x candidato). Layouts A, B e C. */
+.in{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.in main{flex:1}
+.in .rod{margin-top:0}
+
+/* Topo */
+.in-topo{border-bottom:1px solid var(--line);background:var(--bg)}
+.in-topo-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.in-topo-acoes{display:flex;align-items:center;gap:6px}
+.in-topo-link{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+.in-topo-link:hover{color:var(--ink);background:var(--surface-2)}
+.in-topo-escuro{background:#0B2140;border-color:#1B3A66}
+.in-topo-escuro .brand-mark{background:#fff;border-radius:10px;padding:3px}
+.in-topo-escuro .brand-name{color:#fff}.in-topo-escuro .brand-tag{color:#A9BDD7}
+.in-topo-escuro .in-topo-link{color:#C9D8EA}.in-topo-escuro .in-topo-link:hover{color:#fff;background:#12305A}
+.in-topo-escuro .btn-secondary{background:transparent;color:#fff;border-color:#3A5C8A}
+
+.in-eyebrow{display:inline-block;font:700 12px/1.2 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.in-eyebrow-claro{color:#7DB7F0}
+
+/* Botões dos dois públicos: empresa = azul, candidato = branco com borda (no escuro) */
+.in-botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.in-btn-empresa{background:var(--brand);color:#fff}
+.in-btn-empresa:hover{background:var(--brand-hover)}
+.in-btn-candidato{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.in-btn-candidato:hover{border-color:var(--brand);color:var(--brand)}
+.in-btn-candidato-claro{background:#fff;color:#0B2140;border-color:#fff}
+.in-btn-candidato-claro:hover{background:#E2EDFA;color:#0B2140}
+.in .btn svg{width:20px;height:20px}
+
+/* ---------- A · Portas lado a lado ---------- */
+.in-a-intro{text-align:center;padding-top:clamp(40px,7vw,80px);padding-bottom:28px}
+.in-a-intro h1{font-size:clamp(34px,5vw,58px);line-height:1.02;max-width:880px;margin:14px auto 12px;color:var(--ink)}
+.in-a-intro p{color:var(--ink-2);font-size:18px;margin:0}
+.in-a-portas{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:clamp(40px,7vw,80px)}
+.in-porta{position:relative;display:block;border-radius:18px;overflow:hidden;min-height:440px;text-decoration:none;color:#fff;box-shadow:var(--shadow);isolation:isolate}
+.in-porta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+.in-porta::after{content:"";position:absolute;inset:0;z-index:-1}
+.in-porta-empresa::after{background:linear-gradient(180deg,rgba(11,33,64,.15) 0%,rgba(11,33,64,.92) 62%)}
+.in-porta-candidato::after{background:linear-gradient(180deg,rgba(23,99,179,.1) 0%,rgba(15,79,149,.94) 62%)}
+.in-porta:hover img{transform:scale(1.04)}
+.in-porta-txt{position:absolute;left:0;right:0;bottom:0;padding:28px;display:flex;flex-direction:column;gap:8px}
+.in-porta-tag{font:700 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#A9CBF0}
+.in-porta strong{font:800 clamp(34px,4vw,46px)/1 var(--f-display)}
+.in-porta-txt>span:not(.in-porta-tag):not(.in-porta-cta){font-size:17px;color:#DCE7F4;max-width:380px}
+.in-porta-cta{margin-top:10px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;color:#0B2140;font-weight:700;padding:14px 22px;border-radius:12px}
+.in-porta-cta svg{width:20px;height:20px}
+@media (max-width:760px){.in-a-portas{grid-template-columns:1fr}.in-porta{min-height:340px}}
+
+/* ---------- B · Hero com dois caminhos ---------- */
+.in-b-hero{position:relative;background:#0B2140;color:#fff;overflow:hidden}
+.in-b-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:520px}
+.in-b-copy{padding:56px 0}
+.in-b-copy h1{font-size:clamp(38px,5.4vw,64px);line-height:1;margin:16px 0 18px;color:#fff}
+.in-b-copy p{font-size:18px;line-height:1.55;color:#C9D8EA;max-width:520px;margin:0}
+.in-b-foto{position:absolute;top:0;right:0;bottom:0;width:48%}
+.in-b-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in-b-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0B2140 0%,rgba(11,33,64,0) 45%)}
+.in-b-lados{padding:clamp(56px,8vw,96px) 0}
+.in-b-lados h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:10px 0 36px}
+.in-b-colunas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.in-b-col{border-top:3px solid var(--brand);padding-top:22px;display:flex;flex-direction:column}
+.in-b-col-candidato{border-top-color:#7DB7F0}
+.in-b-col h3{font-size:22px;margin:0 0 6px}
+.in-b-col ol{list-style:none;counter-reset:p;padding:0;margin:0 0 24px;flex:1}
+.in-b-col li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;row-gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
+.in-b-col li::before{content:"0" counter(p);grid-row:span 2;font:700 14px/1.6 var(--f-body);color:var(--ink-3)}
+.in-b-col li b{font-size:17px}.in-b-col li span{color:var(--ink-2);font-size:15px}
+.in-b-col .btn{align-self:flex-start}
+.in-b-confianca{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.in-b-selos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:36px}
+.in-b-selos div{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:3px solid var(--brand-soft)}
+.in-b-selos b{font-size:16px}.in-b-selos span{color:var(--ink-2);font-size:15px}
+@media (max-width:860px){
+  .in-b-grid{grid-template-columns:1fr;gap:0;min-height:0}
+  .in-b-copy{padding:40px 0 32px}
+  .in-b-foto{position:relative;width:auto;height:240px;margin-inline:calc(-1 * clamp(16px,4vw,40px))}
+  .in-b-foto::before{background:linear-gradient(180deg,#0B2140 0%,rgba(11,33,64,0) 45%)}
+  .in-b-colunas,.in-b-selos{grid-template-columns:1fr}
+}
+@media (max-width:480px){.in-botoes .btn{flex:1 1 100%}}
+
+/* ---------- C · Tela única centralizada ---------- */
+.in-c{background:#0B2140}
+.in-c-main{position:relative;display:flex;align-items:center;overflow:hidden;min-height:calc(100vh - 72px - 90px)}
+.in-c-fotos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);opacity:.5}
+.in-c-fotos img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.in-c-main::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(11,33,64,.75) 0%,#0B2140 78%)}
+.in-c-centro{position:relative;z-index:2;text-align:center;padding-block:64px;color:#fff}
+.in-c-centro h1{font-size:clamp(36px,5.4vw,66px);line-height:1;max-width:900px;margin:16px auto 18px;color:#fff}
+.in-c-centro p{font-size:18px;color:#C9D8EA;max-width:620px;margin:0 auto}
+.in-c-escolhas{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px;margin:36px auto 0}
+.in-c-escolha{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 16px;padding:22px 24px;border-radius:16px;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.in-c-escolha strong{font:800 30px/1 var(--f-display)}
+.in-c-escolha span{font-size:15px;grid-column:1}
+.in-c-escolha svg{grid-row:1/3;grid-column:2;width:28px;height:28px}
+.in-c-escolha:hover{transform:translateY(-2px)}
+.in-c-escolha-empresa{background:var(--brand);color:#fff}.in-c-escolha-empresa span{color:#D5E6F8}
+.in-c-escolha-candidato{background:#fff;color:#0B2140}.in-c-escolha-candidato span{color:#44597A}
+@media (max-width:640px){.in-c-escolhas{grid-template-columns:1fr}.in-c-fotos{grid-template-columns:1fr}.in-c-fotos img:not(:first-child){display:none}}
+@media (max-width:640px){.in-topo .hide-s{display:none}}

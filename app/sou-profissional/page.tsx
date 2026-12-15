@@ -25,7 +25,7 @@ export default async function SouProfissional({ searchParams }: { searchParams: 
       <header className="lp-header">
         <div className="wrap lp-header-row">
           <Marca />
-          <Link className="btn btn-ghost btn-sm" href="/">Sou empresa</Link>
+          <Link className="btn btn-ghost btn-sm" href="/empresas">Sou empresa</Link>
         </div>
       </header>
 
@@ -74,7 +74,7 @@ export default async function SouProfissional({ searchParams }: { searchParams: 
         <div className="wrap">
           <span>Fábrica de Candidatos · Talentos sob demanda</span>
           <span>
-            <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/">Sou empresa</Link>
+            <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/empresas">Sou empresa</Link>
           </span>
         </div>
       </footer>
