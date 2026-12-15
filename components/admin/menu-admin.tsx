@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/lib/icons-component";
 
 const ITENS = [
-  ["/admin", "Visão geral", "grid"],
+  ["/admin", "Dashboard", "grid"],
   ["/admin/financeiro", "Financeiro", "receipt"],
   ["/admin/candidatos", "Candidatos", "users"],
   ["/admin/empresas", "Empresas", "building"],

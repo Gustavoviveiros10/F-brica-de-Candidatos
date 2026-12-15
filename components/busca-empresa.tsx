@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { Resultados, type Ok } from "@/components/vitrine-regiao";
 import { AREAS_VITRINE, RAIOS_VITRINE, limparCep, mascaraCep, type RespostaVitrine } from "@/lib/vitrine";
+import { registrarEvento } from "@/lib/rastreio";
 
 // Hero da página das empresas com a busca por CEP (sem login, sem dado de contato).
 // O resultado aparece logo abaixo da hero, na seção #resultado.
@@ -24,7 +25,10 @@ export function BuscaEmpresa({ total }: { total: number }) {
     try {
       const q = new URLSearchParams({ cep, raio: String(novo?.raio ?? raio), area: novo?.area ?? area });
       const j = (await (await fetch(`/api/vitrine?${q}`)).json()) as RespostaVitrine;
-      if (j.ok) setR(j);
+      if (j.ok) {
+        setR(j);
+        registrarEvento("vitrine_busca");
+      }
       else { setR(null); setErro(j.erro); }
     } catch {
       setR(null);

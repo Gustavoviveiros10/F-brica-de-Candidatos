@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SPRITE_SVG } from "@/lib/content/sprite";
+import { Rastreio } from "@/components/rastreio";
 import "./globals.css";
 import "./extra.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <div hidden dangerouslySetInnerHTML={{ __html: SPRITE_SVG }} />
         {children}
+        <Rastreio />
       </body>
     </html>
   );

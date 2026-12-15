@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/lib/icons-component";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { eventoMeta } from "@/components/pixel-meta";
+import { origem, registrarEvento } from "@/lib/rastreio";
 import {
   AREAS,
   CNHS,
@@ -127,6 +128,16 @@ export function FormCandidato({ funcaoInicial, perguntas: todas, familias }: {
       const v = q.get(k);
       if (v) captacao.current[k] = v;
     }
+    // Chegou pela home (ou voltou outro dia): usa a origem da primeira visita guardada.
+    if (!captacao.current.utm_source) {
+      const o = origem();
+      for (const k of CAMPOS_UTM) if (o[k]) captacao.current[k] = o[k];
+      // Sem campanha: guarda o site de onde veio (ex.: instagram.com) como origem "referral".
+      if (!captacao.current.utm_source && o.referrer) {
+        captacao.current.utm_source = o.referrer;
+        captacao.current.utm_medium = "referral";
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -177,6 +188,7 @@ export function FormCandidato({ funcaoInicial, perguntas: todas, familias }: {
       const r = await enviarCadastro(dados, captacao.current, armadilha.current?.value ?? "");
       if (!r.ok) return setErro(r.erro);
       eventoMeta("Lead", { content_category: r.funcao || funcao?.nome });
+      registrarEvento("cadastro_candidato");
       setFeito({ nome: d.nome.trim().split(/\s+/)[0], funcao: r.funcao || funcao?.nome || "" });
       rolarTopo();
     });

@@ -1,4 +1,5 @@
 "use client";
+import { registrarEvento } from "@/lib/rastreio";
 
 import { useId, useState } from "react";
 import { FAIXAS, MAX_CREDITOS, MIN_CREDITOS, VALIDADE_MESES, precoCreditos, proximaFaixa, reaisDeCentavos } from "@/lib/precos";
@@ -25,7 +26,7 @@ export function ReguaCreditos({
   const pct = ((quantidade - MIN_CREDITOS) / (MAX_CREDITOS - MIN_CREDITOS)) * 100;
 
   const botao = acao ? (
-    <form action={acao} className="regua-acao">
+    <form action={acao} className="regua-acao" onSubmit={() => registrarEvento("compra_iniciada")}>
       <input type="hidden" name="quantidade" value={quantidade} />
       <button className="btn btn-primary btn-lg btn-block" type="submit">
         {textoBotao ?? `Comprar ${quantidade} créditos`}

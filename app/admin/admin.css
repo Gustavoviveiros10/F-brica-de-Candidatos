@@ -175,3 +175,4 @@ table.t tr.adm-linha{position:relative}
 @media (max-width:1000px){.fin-planos{grid-template-columns:1fr}}
 @media (max-width:760px){.adm-ccards{grid-template-columns:1fr}.cands-filtros .input,.cands-filtros .select{max-width:none}}
 @media (prefers-reduced-motion:reduce){.fin-plano,.fin-plano-barra i,.fin-meses i{animation:none}}
+
