@@ -59,13 +59,18 @@
 
 @media (max-width:640px){.in-topo .hide-s{display:none}}
 
-/* Especialidades (contagem por área, vinda do banco) */
-.in-b-areas{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(56px,8vw,96px) 0}
-.in-b-areas h2,.in-b-confia h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:10px 0 32px}
-.in-areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
-.in-areas li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.in-areas li span{font-size:17px;font-weight:600}
-.in-areas li b{font:800 28px/1 var(--f-display);color:var(--brand)}
+/* Especialidades (contagem por área, vinda do banco): linhas com barra, fundo azul-marinho */
+.in-b-areas{background:#0B2140;color:#fff;padding:clamp(56px,8vw,96px) 0}
+.in-b-areas h2{color:#fff}
+.in-b-areas h2,.in-b-confia h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:10px 0 12px}
+.in-b-confia h2{margin-bottom:32px}
+.in-areas-sub{color:#A9BDD7;font-size:15px;margin:0 0 28px;max-width:440px}
+.in-areas{list-style:none;padding:0;margin:0;border-top:1px solid #1B3A66}
+.in-areas li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px 16px;padding:18px 0 20px;border-bottom:1px solid #1B3A66}
+.in-area-nome{font-size:17px;font-weight:600;color:#EAF2FB}
+.in-area-num{font:800 26px/1 var(--f-display);color:#fff;font-variant-numeric:tabular-nums}
+.in-area-barra{grid-column:1/-1;height:6px;border-radius:3px;background:#16325A;overflow:hidden}
+.in-area-barra span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#1763B3,#4C93D9)}
 /* Por que confiar */
 .in-b-confia{padding:clamp(56px,8vw,96px) 0}
 .in-confia{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}

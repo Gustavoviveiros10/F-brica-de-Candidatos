@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Marca } from "@/components/marca";
+import { InicioAreas } from "@/components/inicio-areas";
 
 // Página inicial: só apresenta a Fábrica e manda cada público pro seu lado.
 // Empresa -> /empresas (página completa de quem contrata). Candidato -> /sou-profissional (cadastro).
@@ -72,7 +73,6 @@ const CONFIANCA: { titulo: string; texto: string }[] = [
   { titulo: "Empresa identificada", texto: "Só empresa com CNPJ cadastrado consegue liberar contato." },
 ];
 
-const numero = new Intl.NumberFormat("pt-BR");
 
 export function Inicio({ areas = [] }: { areas?: AreaCadastro[] }) {
   const lista = areas.filter((a) => a.total > 0 && NOMES_AREAS[a.categoria]).sort((a, b) => b.total - a.total);
@@ -126,16 +126,10 @@ export function Inicio({ areas = [] }: { areas?: AreaCadastro[] }) {
         {lista.length > 0 && (
           <section className="in-b-areas">
             <div className="wrap">
-              <span className="in-eyebrow">Especialidades</span>
+              <span className="in-eyebrow in-eyebrow-claro">Especialidades</span>
               <h2 className="display">Quem está no cadastro hoje.</h2>
-              <ul className="in-areas">
-                {lista.map((a) => (
-                  <li key={a.categoria}>
-                    <span>{NOMES_AREAS[a.categoria]}</span>
-                    <b>{numero.format(a.total)}</b>
-                  </li>
-                ))}
-              </ul>
+              <p className="in-areas-sub">Profissionais por área no cadastro, atualizado a cada 10 minutos.</p>
+              <InicioAreas linhas={lista.map((a) => ({ chave: a.categoria, nome: NOMES_AREAS[a.categoria], total: a.total }))} />
             </div>
           </section>
         )}
