@@ -34,7 +34,8 @@ export function Rastreio() {
         if (url.host === location.host) destino = url.pathname;
       } catch {}
       if (destino.startsWith("/sou-profissional") && !pagina.startsWith("/sou-profissional")) registrarEvento("clique_candidato");
-      else if (destino === "/cadastro" && pagina !== "/cadastro") registrarEvento("clique_empresa");
+      else if ((destino === "/cadastro" || destino === "/empresas") && pagina !== destino && pagina !== "/cadastro")
+        registrarEvento("clique_empresa");
     };
     const aoFocar = (e: FocusEvent) => marcarInicio(e.target);
     document.addEventListener("click", aoClicar, true);

@@ -8,7 +8,7 @@ const MENSAGENS: Record<string, string> = {
   EMPRESA_BLOQUEADA: "A conta da empresa está bloqueada. Fale com o suporte.",
   CANDIDATO_INDISPONIVEL: "Esse candidato não está mais disponível.",
   SO_ADMIN_DA_EMPRESA: "Só o administrador da empresa pode mudar esses dados.",
-  SEM_CREDITOS: "Seus créditos acabaram. Escolha um plano para continuar liberando.",
+  SEM_CREDITOS: "Seus créditos acabaram. Veja os pacotes em Créditos para continuar liberando.",
   SO_ADMIN: "Só administradores da Fábrica podem fazer isso.",
   JUSTIFICATIVA_OBRIGATORIA: "Escreva o motivo. Ele aparece no extrato da empresa.",
   PLANO_INVALIDO: "Esse plano não existe ou está desativado.",
