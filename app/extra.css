@@ -408,3 +408,7 @@ header.site-header,header.lp-header{background:#FFFFFF;-webkit-backdrop-filter:n
 .cad-vitrine svg{width:26px;height:26px;color:var(--brand);flex:none}
 .cad-vitrine b{display:block;color:var(--ink)}
 .cad-vitrine span{font-size:14px;color:var(--ink-2)}
+/* Popup do "Liberar grátis" da vitrine (cadastro na mesma tela) */
+.modal-cadastro{position:relative;width:min(520px,100%);text-align:left;color:var(--ink)}
+.modal-cadastro h2{padding-right:44px}
+.modal-cadastro .cad-vitrine{margin-top:4px}

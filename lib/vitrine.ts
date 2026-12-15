@@ -50,3 +50,14 @@ export function linkCadastroVitrine(p: { cidadeId: number; raio: number; area: s
   if (p.cidade) q.set("onde", p.cidade);
   return `/cadastro?${q}`;
 }
+
+// Para onde a empresa vai depois de criar a conta vinda da vitrine: a busca na mesma cidade, raio e área.
+export function destinoBuscaVitrine(p: { cidade?: string | number; raio?: string | number; area?: string }) {
+  const cidade = String(p.cidade ?? "");
+  const raio = String(p.raio ?? "");
+  const q = new URLSearchParams();
+  if (/^\d{7}$/.test(cidade)) q.set("cidade", cidade);
+  if (/^\d{1,3}$/.test(raio)) q.set("raio", raio);
+  if (p.area && AREAS_VITRINE.some((a) => a.valor && a.valor === p.area)) q.set("categoria", p.area);
+  return `/app/busca${q.size ? `?${q}` : ""}`;
+}
