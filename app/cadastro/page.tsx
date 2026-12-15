@@ -26,7 +26,7 @@ export default async function Cadastro({ searchParams }: { searchParams: Promise
   const onde = p.onde?.slice(0, 60);
 
   return (
-    <TelaAuth titulo="2 contatos grátis para testar." texto="Sem cartão. Você só compra créditos se gostar.">
+    <TelaAuth titulo="2 contatos grátis para testar." texto="Só nome, e-mail, CNPJ e telefone. Sem cartão e sem senha.">
       <h1 className="display">Crie sua conta</h1>
       {proximo ? (
         <div className="cad-vitrine" role="status">
@@ -37,12 +37,12 @@ export default async function Cadastro({ searchParams }: { searchParams: Promise
               {funcao
                 ? `Crie a conta e use um deles para liberar o contato desse ${funcao}${onde ? ` de ${onde}` : ""}. `
                 : `Crie a conta e libere os profissionais${onde ? ` perto de ${onde}` : " da sua região"} sem pagar. `}
-              Leva 1 minuto, sem cartão.
+              Leva 1 minuto.
             </span>
           </div>
         </div>
       ) : (
-        <p className="muted">Leva 1 minuto. Você começa com 2 contatos grátis, sem cartão.</p>
+        <p className="muted">Leva 1 minuto. Você começa com 2 contatos grátis.</p>
       )}
       <FormCadastro proximo={proximo} />
       <p className="small muted" style={{ marginTop: 16 }}>

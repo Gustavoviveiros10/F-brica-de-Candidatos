@@ -42,7 +42,7 @@ function Cartao({ p, href }: { p: ProfissionalVitrine; href: string }) {
         {chips.length > 0 && <div className="chips">{chips.map((s) => <span key={s} className="chip chip-brand">{s}</span>)}</div>}
       </div>
       <div className="cand-actions">
-        <Link className="btn btn-primary btn-sm" href={href}><Icon name="unlock" /> Liberar contato</Link>
+        <Link className="btn btn-primary btn-sm" href={href}><Icon name="unlock" /> Liberar grátis</Link>
       </div>
     </div>
   );

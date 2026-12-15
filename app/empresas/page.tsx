@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BuscaEmpresa } from "@/components/busca-empresa";
 import { CANDIDATO, Duvidas, Passos, RodapePublico, Seta, TopoPublico } from "@/components/publico";
-import { ReguaCreditos } from "@/components/regua-creditos";
 import { contarAreas, totalCadastro } from "@/lib/contagem";
 import "../inicio.css";
 import "../publico.css";
@@ -26,7 +25,7 @@ const PERGUNTAS = [
   { p: "Serve para RH, consultoria e agência?", r: "Sim. Qualquer empresa com CNPJ que contrata para a indústria e a logística pode usar." },
   { p: "Preciso pagar para buscar candidatos?", r: "Não. Buscar, filtrar e comparar perfis não gasta crédito. Você usa 1 crédito só quando decide liberar o contato de alguém." },
   { p: "O que é a temperatura do candidato?", r: "É um indicador que combina disponibilidade e recência do perfil. Quente: disponível imediatamente e atualizado nos últimos 7 dias. Morno: disponível em breve ou atualizado há algumas semanas. Frio: disponibilidade mais distante ou perfil menos recente. Você pode filtrar só os quentes." },
-  { p: "Quanto custa liberar um contato?", r: "Cada empresa nova ganha 2 contatos grátis. Depois, você compra créditos avulsos: de R$ 14 por contato em pacotes pequenos até R$ 6,90 comprando 100 de uma vez." },
+  { p: "Como funcionam os contatos grátis?", r: "Toda empresa nova ganha 2 contatos grátis. Você se cadastra com nome, e-mail, CNPJ e telefone, confirma o e-mail e já libera. Sem cartão." },
   { p: "Se eu abrir o mesmo candidato de novo, gasto outro crédito?", r: "Não. Quem já foi liberado fica no seu histórico de contatos liberados, e você acessa quantas vezes quiser." },
   { p: "Os dados pessoais aparecem antes da liberação?", r: "Nunca. Nome, WhatsApp, telefone, e-mail e currículo só aparecem depois da liberação. Cada acesso fica registrado, em linha com a LGPD." },
   { p: "Tem mensalidade? Os créditos vencem?", r: "Não tem mensalidade nem fidelidade: você paga só quando compra créditos. Eles valem 12 meses, e cada compra nova renova o prazo do saldo inteiro." },
@@ -69,19 +68,6 @@ export default async function ParaEmpresas() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className="pb-sec pb-claro" id="planos">
-          <div className="wrap pb-creditos">
-            <div>
-              <span className="in-eyebrow">Créditos</span>
-              <h2 className="display pb-h2">Sem mensalidade. Pague só pelo contato liberado.</h2>
-              <p className="pb-texto">
-                Comece com 2 contatos grátis. Depois arraste a régua: quanto mais contatos, menor o preço de cada um. Pagamento único por Pix, boleto ou cartão.
-              </p>
-            </div>
-            <ReguaCreditos inicial={25} hrefBotao="/cadastro" />
           </div>
         </section>
 

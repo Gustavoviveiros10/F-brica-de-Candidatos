@@ -39,13 +39,22 @@ function linkBusca(filtros: Record<string, string>) {
 // ---------- Blocos ----------
 
 export function AvisoCreditos({ saldo, teste }: { saldo: number; teste: boolean }) {
+  // No teste grátis os preços ficam guardados: o caminho para comprar só aparece quando os 2 contatos acabam.
+  if (teste && saldo > 0)
+    return (
+      <div className="banner">
+        <span>
+          <b>Teste grátis:</b> {saldo} de 2 contatos disponíveis para liberar.
+        </span>
+      </div>
+    );
   if (teste)
     return (
       <div className="banner">
         <span>
-          <b>Teste grátis:</b> {saldo} de 2 contatos disponíveis. Compre créditos para continuar liberando.
+          <b>Seus 2 contatos grátis foram usados.</b> Para continuar liberando, veja os pacotes de créditos.
         </span>
-        <Link className="btn btn-sm btn-primary" href="/app/creditos">Comprar créditos</Link>
+        <Link className="btn btn-sm btn-primary" href="/app/creditos">Ver pacotes</Link>
       </div>
     );
   if (saldo <= 1)

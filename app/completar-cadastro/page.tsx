@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { TelaAuth } from "@/components/marca";
 import { minhaConta } from "@/lib/conta";
-import { criarEmpresa } from "@/lib/empresa";
+import { criarEmpresa, criarEmpresaCurta, destinoCadastro } from "@/lib/empresa";
 import { supabaseServer } from "@/lib/supabase/server";
 import { FormCompletar } from "./form";
 
@@ -16,7 +16,11 @@ export default async function CompletarCadastro() {
   // Quem confirmou o e-mail já deixou os dados da empresa no cadastro: tenta concluir sozinho.
   const m = data.user.user_metadata ?? {};
   let erro: string | undefined;
-  if (m.empresa && m.cnpj && m.whatsapp && m.municipio_id && m.nome) {
+  // Cadastro curto (nome, CNPJ e telefone): nome e cidade da empresa vêm da consulta do CNPJ.
+  if (m.cadastro_curto && m.nome && m.cnpj && m.whatsapp) {
+    erro = (await criarEmpresaCurta({ nome: m.nome, cnpj: m.cnpj, whatsapp: m.whatsapp })) ?? undefined;
+    if (!erro) redirect(destinoCadastro(m.proximo));
+  } else if (m.empresa && m.cnpj && m.whatsapp && m.municipio_id && m.nome) {
     erro = (await criarEmpresa({ empresa: m.empresa, cnpj: m.cnpj, whatsapp: m.whatsapp, municipio_id: Number(m.municipio_id), nome: m.nome })) ?? undefined;
     if (!erro) redirect("/app?bemvindo=1");
   }
