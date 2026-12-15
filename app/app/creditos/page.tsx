@@ -4,6 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { CabecalhoPagina } from "@/components/cabecalho-pagina";
 import { ReguaCreditos } from "@/components/regua-creditos";
 import { comprar } from "./actions";
+import { CompletarCompra } from "./completar";
 
 export const metadata = { title: "Créditos · Fábrica de Candidatos" };
 
@@ -34,10 +35,19 @@ export default async function Creditos({ searchParams }: { searchParams: Promise
   const { pagamento, erro } = await searchParams;
   const { empresa } = await exigirEmpresa();
   const supabase = await supabaseServer();
-  const [{ data: movimentos }, { data: validade }] = await Promise.all([
+  const [{ data: movimentos }, { data: validade }, { data: auth }] = await Promise.all([
     supabase.from("creditos_movimentos").select("id,delta,motivo,justificativa,criado_em").order("criado_em", { ascending: false }).limit(30),
     supabase.from("empresas").select("creditos_validade").eq("id", empresa.id).maybeSingle<{ creditos_validade: string | null }>(),
+    supabase.auth.getUser(),
   ]);
+  // Cadastro curto (só nome, CNPJ e telefone): completa empresa, cidade e senha antes da primeira compra.
+  const meta = auth.user?.user_metadata ?? {};
+  const completar = Boolean(meta.cadastro_curto && !meta.cadastro_completo);
+  let uf: string | undefined;
+  if (completar && empresa.municipio_id) {
+    const { data: mun } = await supabase.from("municipios").select("uf").eq("id", empresa.municipio_id).maybeSingle<{ uf: string }>();
+    uf = mun?.uf;
+  }
   const aviso = pagamento ? AVISOS[pagamento] : undefined;
   const vence = validade?.creditos_validade;
 
@@ -63,9 +73,13 @@ export default async function Creditos({ searchParams }: { searchParams: Promise
           Compre mais quando precisar: quanto mais créditos, menor o preço de cada um.
         </span>
       </div>
-      <div style={{ marginBottom: 28 }}>
-        <ReguaCreditos inicial={25} acao={comprar} />
-      </div>
+      {completar ? (
+        <CompletarCompra empresa={empresa.nome.startsWith("CNPJ ") ? "" : empresa.nome} uf={uf} municipioId={empresa.municipio_id} />
+      ) : (
+        <div style={{ marginBottom: 28 }}>
+          <ReguaCreditos inicial={25} acao={comprar} />
+        </div>
+      )}
       <div className="panel">
         <div className="panel-h">
           <h2>Extrato</h2>

@@ -1,0 +1,90 @@
+/* Páginas públicas de empresa (/empresas) e candidato (/sou-profissional), no estilo da página inicial. */
+.pb main{flex:1}
+.pb-h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:10px 0 28px}
+.pb-texto{color:var(--ink-2);font-size:17px;line-height:1.55;max-width:46ch;margin:0}
+.pb-sec{padding:clamp(56px,8vw,96px) 0}
+.pb-claro{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pb-escuro{background:#0B2140;color:#fff}
+.pb-escuro .pb-h2{color:#fff}
+.pb-estreito{max-width:880px}
+
+/* Hero com foto de fundo e véu azul-marinho */
+.pb-hero{position:relative;overflow:hidden;background:#0B2140;color:#fff;isolation:isolate}
+.pb-hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.pb-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0B2140 0%,rgba(11,33,64,.9) 40%,rgba(11,33,64,.35) 100%)}
+.pb-hero-in{padding-block:clamp(48px,7vw,88px)}
+.pb-hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1;margin:16px 0 18px;max-width:14ch;color:#fff}
+.pb-hero-txt{font-size:18px;line-height:1.55;color:#C9D8EA;max-width:520px;margin:0}
+.pb-hero-num{color:#C9D8EA;font-size:16px;margin:18px 0 0}
+.pb-hero-num b{color:#fff;font-size:18px}
+.pb-hero-candidato .pb-hero-num{margin-top:22px}
+.pb-btn-candidato{background:#fff;color:#0B2140;border-color:#fff}
+.pb-btn-candidato:hover{background:#E2EDFA}
+
+/* Selo de teste grátis */
+.pb-selo{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:10px 14px;border:1px solid #3A6EAF;border-radius:12px;background:rgba(23,99,179,.18)}
+.pb-selo b{font-size:15.5px;color:#fff}
+.pb-selo-tag{font:800 11px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;background:#7DB7F0;color:#0B2140;padding:6px 8px;border-radius:6px}
+
+/* Busca por CEP dentro da hero */
+.pb-busca{display:grid;grid-template-columns:1.1fr .7fr 1.2fr auto;gap:12px;align-items:end;max-width:880px;margin-top:22px;padding:16px;border:1px solid #24426F;border-radius:16px;background:rgba(7,17,31,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pb-campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pb-campo label{font-size:13px;font-weight:700;color:#C9D8EA}
+.pb-campo input,.pb-campo select{min-height:52px;width:100%;padding:0 14px;border-radius:10px;border:1px solid #3A5C8A;background:#0E2A4D;color:#fff;font:500 16px var(--f-body)}
+.pb-campo input::placeholder{color:#7F98B8}
+.pb-campo input:focus,.pb-campo select:focus{outline:2px solid #7DB7F0;outline-offset:1px}
+.pb-busca-btn{min-height:52px}
+.pb-busca-btn:disabled{opacity:.65;cursor:not-allowed}
+.pb-hero-links{margin:14px 0 0;font-size:15px;color:#C9D8EA;display:flex;flex-wrap:wrap;gap:6px 10px}
+.pb-hero-links a{color:#fff;font-weight:600}
+@media (max-width:860px){.pb-busca{grid-template-columns:1fr 1fr}.pb-campo-area,.pb-busca-btn{grid-column:1/-1}}
+@media (max-width:480px){.pb-busca{grid-template-columns:1fr}.pb-campo-cep{grid-column:1/-1}}
+
+.pb-resultado{background:var(--bg);scroll-margin-top:12px}
+.pb-resultado-vazio{display:none}
+
+/* Passos em cartões (fundo escuro) */
+.pb-passos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pb-passos li{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid #24426F;border-radius:14px;background:#0E2A4D}
+.pb-passo-n{font:700 13px/1 var(--f-body);color:#7DB7F0;letter-spacing:.06em}
+.pb-passos b{font-size:18px;color:#fff;margin-top:6px}
+.pb-passos li>span:last-child{color:#C9D8EA;font-size:15.5px;line-height:1.5}
+@media (max-width:860px){.pb-passos{grid-template-columns:1fr}}
+
+/* Grade de 4 itens (por dentro da busca) */
+.pb-grade4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pb-grade4 div,.pb-lista div{display:flex;flex-direction:column;gap:6px;padding-top:18px;border-top:2px solid var(--line-2)}
+.pb-grade4 b,.pb-lista b{font-size:17px}
+.pb-grade4 span,.pb-lista span{color:var(--ink-2);font-size:15px;line-height:1.5}
+@media (max-width:960px){.pb-grade4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pb-grade4{grid-template-columns:1fr}}
+
+/* Duas colunas: título de um lado, lista do outro */
+.pb-dupla{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.pb-lista{display:grid;gap:22px}
+@media (max-width:860px){.pb-dupla{grid-template-columns:1fr;gap:8px}}
+
+/* Créditos: texto + régua */
+.pb-creditos{display:grid;grid-template-columns:1fr minmax(0,520px);gap:48px;align-items:center}
+@media (max-width:900px){.pb-creditos{grid-template-columns:1fr;gap:28px}}
+
+/* Cadastro do candidato */
+.pb-form-col{max-width:640px}
+.pb-form-col .pb-h2{margin-bottom:22px}
+#cadastro{scroll-margin-top:8px}
+
+/* Dúvidas */
+.pb-faq{border-top:1px solid var(--line)}
+.pb-faq details{border-bottom:1px solid var(--line)}
+.pb-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;font-weight:700;font-size:17px;list-style:none}
+.pb-faq summary::-webkit-details-marker{display:none}
+.pb-faq summary span{font:400 26px/1 var(--f-body);color:var(--brand);transition:transform .2s}
+.pb-faq details[open] summary span{transform:rotate(45deg)}
+.pb-faq p{margin:0 0 20px;color:var(--ink-2);font-size:16px;line-height:1.6;max-width:70ch}
+
+/* Chamada final */
+.pb-final{background:#0B2140;color:#fff;padding:clamp(56px,8vw,96px) 0}
+.pb-final h2{font-size:clamp(32px,4.4vw,52px);line-height:1.02;margin:0;color:#fff;max-width:18ch}
+.pb-final-in{display:flex;flex-direction:column;align-items:flex-start}
+@media (max-width:760px){.pb-hero::after{background:rgba(11,33,64,.86)}}
+@media (max-width:480px){.pb-so-largo{display:none}}

@@ -16,6 +16,9 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
       <p className="small muted" style={{ marginTop: 16 }}>
         Ainda não tem conta? <Link className="linklike" href="/cadastro">Criar conta grátis</Link>
       </p>
+      <p className="small muted" style={{ marginTop: 8 }}>
+        Criou a conta sem senha? Use <Link className="linklike" href="/recuperar">Esqueci minha senha</Link> para criar uma.
+      </p>
     </TelaAuth>
   );
 }

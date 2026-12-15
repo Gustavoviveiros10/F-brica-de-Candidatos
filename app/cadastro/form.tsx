@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { cadastrar } from "./actions";
 import { BotaoEnviar } from "@/components/botao-enviar";
-import { CamposEmpresa } from "@/components/campos-empresa";
 
+// Cadastro curto: só o necessário para liberar os 2 contatos grátis.
 export function FormCadastro({ proximo }: { proximo?: string | null }) {
   const [estado, acao] = useActionState(cadastrar, null);
   if (estado?.ok) return <div className="form-ok" style={{ marginTop: 24 }} role="status">{estado.ok}</div>;
@@ -18,12 +18,26 @@ export function FormCadastro({ proximo }: { proximo?: string | null }) {
       </div>
       <div className="field">
         <label htmlFor="su-email">E-mail</label>
-        <input className="input" id="su-email" name="email" type="email" autoComplete="email" required />
+        <input className="input" id="su-email" name="email" type="email" autoComplete="email" placeholder="voce@empresa.com.br" required />
       </div>
-      <CamposEmpresa />
-      <div className="field">
-        <label htmlFor="su-senha">Senha</label>
-        <input className="input" id="su-senha" name="senha" type="password" minLength={8} autoComplete="new-password" placeholder="Mínimo de 8 caracteres" required />
+      <div className="grid2">
+        <div className="field">
+          <label htmlFor="su-cnpj">CNPJ da empresa</label>
+          <input
+            className="input"
+            id="su-cnpj"
+            name="cnpj"
+            inputMode="numeric"
+            placeholder="00.000.000/0000-00"
+            pattern="\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}"
+            title="Digite o CNPJ com 14 números"
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="su-whatsapp">Telefone</label>
+          <input className="input" id="su-whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-0000" required />
+        </div>
       </div>
       <label className="check">
         <input type="checkbox" name="termos" required />
@@ -32,7 +46,8 @@ export function FormCadastro({ proximo }: { proximo?: string | null }) {
           <Link className="linklike" href="/privacidade" target="_blank">política de privacidade</Link>.
         </span>
       </label>
-      <BotaoEnviar enviando="Criando conta...">Criar conta grátis</BotaoEnviar>
+      <BotaoEnviar enviando="Enviando...">Liberar meus 2 contatos grátis</BotaoEnviar>
+      <p className="small muted" style={{ margin: 0 }}>Mandamos um link para o seu e-mail. É só clicar para confirmar.</p>
     </form>
   );
 }
