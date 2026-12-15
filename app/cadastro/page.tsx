@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TelaAuth } from "@/components/marca";
 import { Icon } from "@/lib/icons-component";
-import { AREAS_VITRINE } from "@/lib/vitrine";
+import { destinoBuscaVitrine } from "@/lib/vitrine";
 import { FormCadastro } from "./form";
 
 export const metadata = { title: "Criar conta · Fábrica de Candidatos" };
@@ -11,12 +11,7 @@ type Params = { de?: string; cidade?: string; raio?: string; area?: string; func
 // Quem clica em "Liberar contato" na vitrine da home chega aqui com a região escolhida.
 // Depois de criar a conta, a busca abre já nessa cidade, raio e área.
 function destinoVitrine(p: Params) {
-  if (p.de !== "vitrine") return null;
-  const q = new URLSearchParams();
-  if (/^\d{7}$/.test(p.cidade ?? "")) q.set("cidade", p.cidade!);
-  if (/^\d{1,3}$/.test(p.raio ?? "")) q.set("raio", p.raio!);
-  if (AREAS_VITRINE.some((a) => a.valor && a.valor === p.area)) q.set("categoria", p.area!);
-  return `/app/busca${q.size ? `?${q}` : ""}`;
+  return p.de === "vitrine" ? destinoBuscaVitrine(p) : null;
 }
 
 export default async function Cadastro({ searchParams }: { searchParams: Promise<Params> }) {

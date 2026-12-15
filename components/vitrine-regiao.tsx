@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { ModalCadastroVitrine, type PedidoLiberar } from "./modal-cadastro-vitrine";
 import { AvatarInicial } from "./avatar-inicial";
 import { Icon } from "@/lib/icons-component";
 import { DISPONIBILIDADES, TEMPERATURAS, TURNOS, experiencia } from "@/lib/formato";
@@ -10,14 +12,14 @@ import {
 } from "@/lib/vitrine";
 
 // Resultado da vitrine da página das empresas (/empresas): quem está na região do CEP buscado.
-// Sem login e sem contato: "Liberar contato" leva ao cadastro com os 2 contatos grátis.
+// Sem login e sem contato: "Liberar grátis" abre o cadastro num popup, na mesma tela, com os 2 contatos grátis.
 // O formulário fica na hero (components/busca-empresa.tsx).
 
 export type Ok = Extract<RespostaVitrine, { ok: true }>;
 
 const quando = (dias: number) => (dias <= 0 ? "hoje" : dias === 1 ? "ontem" : `há ${dias} dias`);
 
-function Cartao({ p, href }: { p: ProfissionalVitrine; href: string }) {
+function Cartao({ p, onLiberar }: { p: ProfissionalVitrine; onLiberar: () => void }) {
   const t = TEMPERATURAS[p.temperatura] ?? TEMPERATURAS.frio;
   const chips = [...(p.habilidades ?? []).slice(0, 3), ...(p.cursos ?? []).slice(0, 2)];
   const disp = p.disponibilidade === "imediata" ? <b className="avail-now">Imediata</b> : `Em ${DISPONIBILIDADES[p.disponibilidade] ?? p.disponibilidade}`;
@@ -42,13 +44,14 @@ function Cartao({ p, href }: { p: ProfissionalVitrine; href: string }) {
         {chips.length > 0 && <div className="chips">{chips.map((s) => <span key={s} className="chip chip-brand">{s}</span>)}</div>}
       </div>
       <div className="cand-actions">
-        <Link className="btn btn-primary btn-sm" href={href}><Icon name="unlock" /> Liberar grátis</Link>
+        <button type="button" className="btn btn-primary btn-sm" onClick={onLiberar}><Icon name="unlock" /> Liberar grátis</button>
       </div>
     </div>
   );
 }
 
 export function Resultados({ r, erro, carregando }: { r: Ok | null; erro: string | null; carregando: boolean }) {
+  const [pedido, setPedido] = useState<PedidoLiberar | null>(null);
   if (erro) return <div className="lock-box vt-aviso" role="alert"><Icon name="alert" /><div>{erro}</div></div>;
   if (!r) return carregando ? <div className="vt-carregando" aria-live="polite">Buscando profissionais na região...</div> : null;
 
@@ -74,7 +77,7 @@ export function Resultados({ r, erro, carregando }: { r: Ok | null; erro: string
       <div className="vt-lista">
         {r.itens.map((p, i) => (
           <Cartao key={i} p={p}
-            href={linkCadastroVitrine({ cidadeId: r.cidade.id, raio: r.raio, area: r.area, funcao: p.funcao, cidade: `${p.cidade}/${p.uf}` })} />
+            onLiberar={() => setPedido({ cidadeId: r.cidade.id, raio: r.raio, area: r.area, funcao: p.funcao, onde: `${p.cidade}/${p.uf}` })} />
         ))}
       </div>
       <div className="vt-gratis">
@@ -87,6 +90,7 @@ export function Resultados({ r, erro, carregando }: { r: Ok | null; erro: string
         </div>
         <Link className="btn btn-primary" href={geral}>Criar conta grátis</Link>
       </div>
+      {pedido && <ModalCadastroVitrine pedido={pedido} onFechar={() => setPedido(null)} />}
       <p className="vt-nota"><Icon name="lock" /> Nome, WhatsApp e e-mail só aparecem depois de liberar o contato.</p>
     </div>
   );
