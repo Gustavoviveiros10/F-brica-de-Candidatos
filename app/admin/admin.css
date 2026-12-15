@@ -175,3 +175,60 @@ table.t tr.adm-linha{position:relative}
 @media (max-width:1000px){.fin-planos{grid-template-columns:1fr}}
 @media (max-width:760px){.adm-ccards{grid-template-columns:1fr}.cands-filtros .input,.cands-filtros .select{max-width:none}}
 @media (prefers-reduced-motion:reduce){.fin-plano,.fin-plano-barra i,.fin-meses i{animation:none}}
+
+/* Dashboard "Cockpit": azul = candidato, laranja = empresa, azul-claro = visitas */
+.adm-dash-kpis{--c-vis:#7DB7F0;--c-cand:var(--brand);--c-emp:#E07B1F}
+.adm-periodo,.adm-dash-duas,.adm-dash-tres,.vg-duas{--c-vis:#7DB7F0;--c-cand:var(--brand);--c-emp:#E07B1F}
+@media (prefers-color-scheme:dark){.adm-dash-kpis,.adm-periodo,.adm-dash-duas,.adm-dash-tres,.vg-duas{--c-emp:#F0A05A;--c-vis:#3D6FA3}}
+.adm-dash-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+.adm-dash-kpis .kpi .v{font-size:34px}
+.adm-kpi-vis{border-top:4px solid var(--c-vis)}.adm-kpi-cand{border-top:4px solid var(--c-cand)}.adm-kpi-emp{border-top:4px solid var(--c-emp)}
+.adm-datas{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.adm-datas label{display:flex;flex-direction:column;gap:2px}
+.adm-datas .input{min-height:38px;padding:4px 10px;width:auto}
+.adm-datas .btn{min-height:38px}
+.adm-dash-duas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.adm-dash-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+
+.adm-ent{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:170px;align-items:end}
+.adm-ent-dia{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;transform-origin:bottom;animation:adm-sobe .6s cubic-bezier(.2,.8,.2,1) both}
+.adm-ent-dia>i.c-vis{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 1px 1px;background:var(--c-vis);opacity:.35}
+.adm-ent-dia .pilha{position:relative;width:62%;display:flex;flex-direction:column;gap:1px;min-height:0}
+.adm-ent-dia .pilha i{display:block;border-radius:2px}
+.adm-ent-dia:hover>i.c-vis{opacity:.55}
+i.c-cand{background:var(--c-cand)}i.c-emp{background:var(--c-emp)}i.c-vis{background:var(--c-vis)}
+.adm-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.adm-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.adm-leg i.c-vis{opacity:.5}
+
+.adm-tipo{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.adm-tipo.c-cand{background:var(--brand-soft);color:var(--brand-soft-ink)}
+.adm-tipo.c-emp{background:#FDEBD8;color:#8F4A00}
+.adm-tipo.c-ok{background:var(--ok-soft);color:var(--ok)}
+@media (prefers-color-scheme:dark){.adm-tipo.c-emp{background:#3A2612;color:#F7C08A}}
+.adm-vivo{display:flex;flex-direction:column}
+.adm-vivo>*{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.adm-vivo>*:first-child{border-top:0;padding-top:0}
+.adm-vivo>* .small{grid-column:2}
+.adm-vivo-t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-vivo>a:hover .adm-vivo-t{color:var(--brand)}
+
+.adm-funil{display:flex;flex-direction:column;gap:10px}
+.adm-funil-l{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:13.5px}
+.adm-funil-b{height:24px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.adm-funil-b i{display:block;height:100%;border-radius:6px;min-width:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.adm-funil-l b{text-align:right;font-variant-numeric:tabular-nums}
+.adm-funil-l b small{display:block;font:500 11px var(--f-body);color:var(--ink-3)}
+.adm-funil-nota{margin-top:4px}
+
+.adm-tabela-rola{overflow-x:auto;margin:-6px -8px}
+table.t.adm-dash-t{min-width:0;font-size:13.5px}
+table.t.adm-dash-t td,table.t.adm-dash-t th{padding:8px 10px}
+.adm-camp{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.adm-tabela-rola table.t.adm-dash-t{min-width:560px}
+
+@media (max-width:1280px){.adm-dash-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){.adm-dash-duas,.adm-dash-tres{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.adm-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-funil-l{grid-template-columns:110px minmax(0,1fr) 72px}}
+.adm-dash-tres .adm-funil-l{grid-template-columns:100px minmax(0,1fr) 84px}
+@media (max-width:640px){.adm-vivo-t{white-space:normal}}

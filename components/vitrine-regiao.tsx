@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AvatarInicial } from "./avatar-inicial";
 import { Icon } from "@/lib/icons-component";
+import { registrarEvento } from "@/lib/rastreio";
 import { DISPONIBILIDADES, TEMPERATURAS, TURNOS, experiencia } from "@/lib/formato";
 import {
   AREAS_VITRINE, RAIOS_VITRINE, limparCep, linkCadastroVitrine, mascaraCep,
@@ -148,7 +149,10 @@ export function VitrineRegiao() {
     try {
       const q = new URLSearchParams({ cep, raio: String(novo?.raio ?? raio), area: novo?.area ?? area });
       const j = (await (await fetch(`/api/vitrine?${q}`)).json()) as RespostaVitrine;
-      if (j.ok) setR(j);
+      if (j.ok) {
+        setR(j);
+        registrarEvento("vitrine_busca");
+      }
       else { setR(null); setErro(j.erro); }
     } catch {
       setR(null);

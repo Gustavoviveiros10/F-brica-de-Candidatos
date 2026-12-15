@@ -221,3 +221,38 @@ export type FichaCandidatoAdmin = {
   captacao: { novo: boolean; pagina: string | null; funcao_informada: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; utm_content: string | null; criado_em: string }[];
   liberacoes: { empresa_id: string; empresa: string; etapa: string; criado_em: string }[];
 };
+
+// ---------- Dashboard (admin_dashboard / admin_dashboard_origens / admin_ao_vivo) ----------
+
+export type Dashboard = {
+  de: string;
+  ate: string;
+  kpis: {
+    visitas: number;
+    visitas_antes: number;
+    candidatos_novos: number;
+    candidatos_novos_antes: number;
+    candidatos_formulario: number;
+    candidatos_recadastro: number;
+    candidatos_ativos: number;
+    empresas_novas: number;
+    empresas_novas_antes: number;
+    empresas_liberaram: number;
+    liberacoes: number;
+    receita: number;
+    receita_antes: number;
+    compras: number;
+  };
+  dias: { dia: string; visitas: number; candidatos: number; empresas: number }[];
+  funil_candidato: number[];
+  funil_empresa: number[];
+  funcoes: { nome: string; novos: number; buscas: number }[];
+  funcoes_procuradas: { nome: string; buscas: number; ativos: number }[];
+  cidades: { cidade: string; novos: number }[];
+  dispositivo: { celular: number; computador: number };
+  horas: { hora: number; candidato: number; empresa: number }[];
+};
+
+export type OrigemLinha = { origem: string; campanha: string; entrada: "candidato" | "empresa"; visitas: number; cadastros: number };
+
+export type AoVivo = { tipo: "candidato" | "empresa" | "liberacao" | "compra"; em: string; titulo: string; detalhe: string | null; empresa_id: string | null };
