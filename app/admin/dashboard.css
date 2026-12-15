@@ -1,5 +1,4 @@
-/* Dashboard do admin. Três estilos: A "Torre" (faixa azul-marinho), B "Claro" (cartões tingidos por público),
-   C "Lado a lado" (coluna do candidato x coluna da empresa). Cores validadas (contraste + daltonismo). */
+/* Dashboard do admin, estilo "Torre" (faixa azul-marinho no topo). Cores validadas (contraste + daltonismo). */
 .page:has(.adm-dash){max-width:1440px}
 .adm-dash{--c-cand:#1763B3;--c-emp:#D2690F;--c-vis:#44597A;--c-ok:#13774D;
   --t-cand:#EAF2FC;--t-emp:#FCF0E4;--r:16px;display:flex;flex-direction:column;gap:18px}
@@ -27,7 +26,6 @@
 /* KPIs */
 .adm-kpis{display:grid;gap:14px}
 .adm-kpis-6{grid-template-columns:repeat(6,minmax(0,1fr))}
-.adm-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .adm-k{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s;min-height:138px}
 .adm-k:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow)}
 .adm-k-top{display:flex;align-items:center;gap:8px;min-width:0}
@@ -165,47 +163,16 @@
 .est-a .adm-hero .adm-var.neutro{background:rgba(255,255,255,.08);color:var(--on-deep-2)}
 .est-a .adm-hero .adm-publicos i.c-cand{background:#7DB7F0}.est-a .adm-hero .adm-publicos i.c-emp{background:#F0A05A}
 
-/* ---------- Estilo B: Claro (cartões tingidos por público, sombra suave) ---------- */
-.est-b{--r:20px}
-.est-b .adm-hero{display:flex;flex-direction:column;gap:16px}
-.est-b .adm-p,.est-b .adm-k{border-color:transparent;box-shadow:0 1px 2px rgba(11,33,64,.05),0 8px 24px -12px rgba(11,33,64,.18)}
-.est-b .adm-k-cand{background:var(--t-cand)}
-.est-b .adm-k-emp{background:var(--t-emp)}
-.est-b .adm-k-ic{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff}
-.est-b .adm-k-v{font-size:38px}
-.est-b .adm-p-h{padding:20px 22px 0}
-.est-b .adm-p-b{padding:16px 22px 20px}
-.est-b .adm-funil-b{height:32px;border-radius:16px}
-.est-b .adm-funil-b i{border-radius:16px}
-.est-b .adm-col-pilha i:first-child{border-radius:6px 6px 0 0}
-
-/* ---------- Estilo C: Lado a lado (coluna do candidato x coluna da empresa) ---------- */
-.est-c .adm-geral{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,2fr);gap:18px;align-items:stretch}
-.est-c .adm-geral .adm-kpis-2{grid-template-columns:1fr;align-content:stretch}
-.est-c .adm-lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.est-c .adm-lado{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:22px;background:var(--t)}
-.est-c .lado-cand{--t:var(--t-cand);--c:var(--c-cand)}
-.est-c .lado-emp{--t:var(--t-emp);--c:var(--c-emp)}
-.est-c .adm-lado-h{display:flex;align-items:center;gap:10px;padding:6px 6px 2px;color:var(--c)}
-.est-c .adm-lado-h svg{width:24px;height:24px}
-.est-c .adm-lado-h h2{font:800 28px/1 var(--f-display);color:var(--ink)}
-.est-c .adm-lado .adm-p,.est-c .adm-lado .adm-k{border-color:transparent}
-.est-c .adm-lado .adm-ponto{display:none}
-.est-c .adm-ap{flex-direction:row;align-items:center;gap:32px}
-.est-c .adm-ap .adm-horas{flex:1}
-
 @media (max-width:1320px){.adm-kpis-6{grid-template-columns:repeat(3,minmax(0,1fr))}.adm-g-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1100px){.adm-g-21,.adm-g-11,.est-c .adm-lados,.est-c .adm-geral{grid-template-columns:minmax(0,1fr)}.est-c .adm-geral .adm-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.adm-g-21,.adm-g-11{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
-  .adm-kpis-6,.adm-kpis-2,.est-c .adm-geral .adm-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-kpis-6{grid-template-columns:repeat(2,minmax(0,1fr))}
   .adm-g-3{grid-template-columns:minmax(0,1fr)}
-  .adm-k{min-height:0;padding:13px}.adm-k-v{font-size:28px}.est-b .adm-k-v{font-size:30px}
+  .adm-k{min-height:0;padding:13px}.adm-k-v{font-size:28px}
   .adm-k-l{font-size:12px}
   .est-a .adm-hero{padding:18px 14px;border-radius:18px;margin:0 -4px}
   .adm-funil-l,.adm-funil-conv{grid-template-columns:100px minmax(0,1fr) 52px;gap:8px}
   .adm-vivo-t{white-space:normal}
   .adm-datas input{width:108px}
-  .est-c .adm-ap{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){.adm-col,.adm-funil-b i{animation:none;transition:none}}
-.est-c .adm-lado .adm-t{min-width:0}.est-c .adm-lado .adm-barra-cel{min-width:70px}.est-c .adm-lado .adm-barra-cel i{max-width:60px}.est-c .adm-lado .adm-camp{max-width:180px}

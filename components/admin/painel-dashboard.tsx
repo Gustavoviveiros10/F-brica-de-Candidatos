@@ -4,10 +4,9 @@ import { reais } from "@/lib/formato";
 import { Icon } from "@/lib/icons-component";
 import { Vazio } from "@/components/admin/blocos";
 
-// Dashboard do admin. Cores por público: azul = candidato, laranja = empresa, cinza-azulado = visitas.
+// Dashboard do admin (estilo "Torre": faixa azul-marinho com os números no topo). Cores por público: azul = candidato, laranja = empresa, cinza-azulado = visitas.
 // Paleta validada (contraste e daltonismo) no claro e no escuro: ver admin.css (--c-cand, --c-emp).
 
-export type Estilo = "a" | "b" | "c";
 type Cor = "vis" | "cand" | "emp";
 
 export type DadosDashboard = {
@@ -217,7 +216,7 @@ function AoVivoLista({ itens }: { itens: AoVivo[] }) {
   );
 }
 
-function TabelaOrigens({ linhas, mostrarEntrada = true }: { linhas: OrigemLinha[]; mostrarEntrada?: boolean }) {
+function TabelaOrigens({ linhas }: { linhas: OrigemLinha[] }) {
   if (!linhas.length) return <Vazio titulo="Sem visitas registradas no período" texto="O rastreio conta a partir do dia em que foi ao ar." />;
   const maxCad = Math.max(1, ...linhas.map((l) => l.cadastros));
   return (
@@ -226,7 +225,7 @@ function TabelaOrigens({ linhas, mostrarEntrada = true }: { linhas: OrigemLinha[
         <thead>
           <tr>
             <th>Origem</th>
-            {mostrarEntrada && <th>Entrada</th>}
+            <th>Entrada</th>
             <th className="n">Visitas</th>
             <th>Cadastros</th>
             <th className="n">Conversão</th>
@@ -241,11 +240,9 @@ function TabelaOrigens({ linhas, mostrarEntrada = true }: { linhas: OrigemLinha[
                   <b>{l.origem}</b>
                   {l.campanha && <span className="adm-camp">{l.campanha}</span>}
                 </td>
-                {mostrarEntrada && (
-                  <td>
-                    <span className={`adm-tag-p c-${cor}`}>{l.entrada === "candidato" ? "Candidato" : "Empresa"}</span>
-                  </td>
-                )}
+                <td>
+                  <span className={`adm-tag-p c-${cor}`}>{l.entrada === "candidato" ? "Candidato" : "Empresa"}</span>
+                </td>
                 <td className="n num">{n(l.visitas)}</td>
                 <td>
                   <span className="adm-barra-cel">
@@ -364,7 +361,7 @@ function Periodo({ periodo, base }: { periodo: DadosDashboard["periodo"]; base: 
 
 // ---------- Montagem ----------
 
-export function PainelDashboard({ dados, estilo }: { dados: DadosDashboard; estilo: Estilo }) {
+export function PainelDashboard({ dados }: { dados: DadosDashboard }) {
   const { d, origens, vivo, periodo, base } = dados;
   const k = d.kpis;
   const importados = Math.max(0, k.candidatos_novos - k.candidatos_formulario);
@@ -466,72 +463,8 @@ export function PainelDashboard({ dados, estilo }: { dados: DadosDashboard; esti
     </div>
   );
 
-  if (estilo === "c") {
-    const origCand = origens.filter((o) => o.entrada === "candidato");
-    const origEmp = origens.filter((o) => o.entrada === "empresa");
-    return (
-      <div className="adm-dash est-c">
-        {topo}
-        <div className="adm-geral">
-          <div className="adm-kpis adm-kpis-2">
-            {kVis}
-            {kRec}
-          </div>
-          {grafico}
-        </div>
-        <div className="adm-lados">
-          <div className="adm-lado lado-cand">
-            <div className="adm-lado-h">
-              <Icon name="users" />
-              <h2>Candidatos</h2>
-            </div>
-            <div className="adm-kpis adm-kpis-2">
-              {kCand}
-              {kAtivos}
-            </div>
-            <Painel titulo="Funil do candidato" cor="cand" sub="pessoas únicas">
-              {funilCand}
-            </Painel>
-            <Painel titulo="De onde vêm" cor="cand" sub="origem / campanha" id="origens">
-              <TabelaOrigens linhas={origCand} mostrarEntrada={false} />
-            </Painel>
-            <Painel titulo="Novos por função" cor="cand" sub="novos · buscas">
-              {funcoes}
-            </Painel>
-            <Painel titulo="Cidades dos novos" cor="cand">
-              {cidades}
-            </Painel>
-          </div>
-          <div className="adm-lado lado-emp">
-            <div className="adm-lado-h">
-              <Icon name="building" />
-              <h2>Empresas</h2>
-            </div>
-            <div className="adm-kpis adm-kpis-2">
-              {kEmp}
-              {kLib}
-            </div>
-            <Painel titulo="Funil da empresa" cor="emp" sub="pessoas únicas">
-              {funilEmp}
-            </Painel>
-            <Painel titulo="De onde vêm" cor="emp" sub="origem / campanha">
-              <TabelaOrigens linhas={origEmp} mostrarEntrada={false} />
-            </Painel>
-            <Painel titulo="Mais buscadas" cor="emp" acao={<Link className="adm-p-link" href="/admin/demanda">Demanda</Link>}>
-              {procuradas}
-            </Painel>
-            {aoVivo}
-          </div>
-        </div>
-        <Painel titulo="Aparelho e horário" sub="visitas">
-          <Aparelho d={d} />
-        </Painel>
-      </div>
-    );
-  }
-
   return (
-    <div className={`adm-dash est-${estilo}`}>
+    <div className="adm-dash est-a">
       <div className="adm-hero">
         {topo}
         {legendaPublico}

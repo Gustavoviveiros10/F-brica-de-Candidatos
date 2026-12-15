@@ -1,9 +1,9 @@
 import "./dashboard.css";
 import { supabaseServer } from "@/lib/supabase/server";
 import type { AoVivo, Dashboard, OrigemLinha } from "@/lib/admin";
-import { PainelDashboard, type Estilo } from "@/components/admin/painel-dashboard";
+import { PainelDashboard } from "@/components/admin/painel-dashboard";
 
-type Params = { p?: string; de?: string; ate?: string; estilo?: string };
+type Params = { p?: string; de?: string; ate?: string };
 
 const DIAS: Record<string, number> = { hoje: 1, "7": 7, "30": 30, "90": 90 };
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -31,11 +31,9 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
     supabase.rpc("admin_ao_vivo", { p_limite: 8 }),
   ]);
   if (dash.error) throw new Error(dash.error.message);
-  const estilo: Estilo = p.estilo === "b" || p.estilo === "c" ? p.estilo : "a";
 
   return (
     <PainelDashboard
-      estilo={estilo}
       dados={{
         d: dash.data as Dashboard,
         origens: (origens.data ?? []) as OrigemLinha[],
