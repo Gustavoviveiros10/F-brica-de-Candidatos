@@ -58,3 +58,18 @@
 @media (max-width:480px){.in-botoes .btn{flex:1 1 100%}}
 
 @media (max-width:640px){.in-topo .hide-s{display:none}}
+
+/* Especialidades (contagem por área, vinda do banco) */
+.in-b-areas{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(56px,8vw,96px) 0}
+.in-b-areas h2,.in-b-confia h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:10px 0 32px}
+.in-areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.in-areas li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.in-areas li span{font-size:17px;font-weight:600}
+.in-areas li b{font:800 28px/1 var(--f-display);color:var(--brand)}
+/* Por que confiar */
+.in-b-confia{padding:clamp(56px,8vw,96px) 0}
+.in-confia{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}
+.in-confia div{display:flex;flex-direction:column;gap:6px;padding-top:18px;border-top:2px solid var(--line-2)}
+.in-confia b{font-size:18px}.in-confia span{color:var(--ink-2);font-size:15px;line-height:1.5}
+@media (max-width:860px){.in-areas{grid-template-columns:1fr 1fr}.in-confia{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.in-areas,.in-confia{grid-template-columns:1fr}}

@@ -52,7 +52,30 @@ function Rodape() {
   );
 }
 
-export function Inicio() {
+export type AreaCadastro = { categoria: string; total: number };
+
+const NOMES_AREAS: Record<string, string> = {
+  producao: "Produção e qualidade",
+  logistica: "Motoristas e logística",
+  empilhadeira: "Empilhadeira e movimentação",
+  manutencao: "Manutenção industrial",
+  ferramentaria: "Ferramentaria e usinagem",
+  solda: "Solda e caldeiraria",
+};
+
+const CONFIANCA: { titulo: string; texto: string }[] = [
+  { titulo: "Perfis em dia", texto: "Cada perfil mostra a data do cadastro. Quem não atualiza há mais de 150 dias sai da busca." },
+  { titulo: "Ordenados por distância", texto: "Você busca pelo CEP da vaga e vê primeiro quem mora mais perto." },
+  { titulo: "Temperatura do candidato", texto: "Quente, morno ou frio: você vê na hora quem está disponível para começar já." },
+  { titulo: "Contato protegido", texto: "O telefone só aparece para a empresa cadastrada que liberar o contato." },
+  { titulo: "LGPD", texto: "Os dados do candidato são usados só para recrutamento, seguindo a LGPD." },
+  { titulo: "Empresa identificada", texto: "Só empresa com CNPJ cadastrado consegue liberar contato." },
+];
+
+const numero = new Intl.NumberFormat("pt-BR");
+
+export function Inicio({ areas = [] }: { areas?: AreaCadastro[] }) {
+  const lista = areas.filter((a) => a.total > 0 && NOMES_AREAS[a.categoria]).sort((a, b) => b.total - a.total);
   return (
     <div className="in in-b">
       <Topo />
@@ -100,6 +123,37 @@ export function Inicio() {
           </div>
         </section>
 
+        {lista.length > 0 && (
+          <section className="in-b-areas">
+            <div className="wrap">
+              <span className="in-eyebrow">Especialidades</span>
+              <h2 className="display">Quem está no cadastro hoje.</h2>
+              <ul className="in-areas">
+                {lista.map((a) => (
+                  <li key={a.categoria}>
+                    <span>{NOMES_AREAS[a.categoria]}</span>
+                    <b>{numero.format(a.total)}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        <section className="in-b-confia">
+          <div className="wrap">
+            <span className="in-eyebrow">Por que confiar</span>
+            <h2 className="display">Regras claras, dados reais.</h2>
+            <div className="in-confia">
+              {CONFIANCA.map((c) => (
+                <div key={c.titulo}>
+                  <b>{c.titulo}</b>
+                  <span>{c.texto}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <Rodape />
     </div>
