@@ -1,10 +1,11 @@
-import Link from "next/link";
-import { Marca } from "@/components/marca";
 import { PixelMeta } from "@/components/pixel-meta";
-import { Icon } from "@/lib/icons-component";
+import { Duvidas, Passos, RodapePublico, Seta, TopoPublico } from "@/components/publico";
+import { contarAreas, totalCadastro } from "@/lib/contagem";
 import { createClient } from "@supabase/supabase-js";
 import { acharFuncao, type PerguntaVaga } from "@/lib/cadastro-candidato";
 import { FormCandidato } from "./form";
+import "../inicio.css";
+import "../publico.css";
 import "./landing.css";
 
 export const metadata = {
@@ -12,72 +13,80 @@ export const metadata = {
   description: "Cadastre seu perfil grátis em 2 minutos e seja chamado no WhatsApp pelas indústrias da sua região.",
 };
 
+// A página é montada a cada visita (por causa do ?funcao), então o total de cadastrados vem sempre atualizado.
 // ?funcao=9 já abre com a função marcada (útil num anúncio por cargo).
 export default async function SouProfissional({ searchParams }: { searchParams: Promise<{ funcao?: string }> }) {
   const q = await searchParams;
   const id = Number(q.funcao);
   const funcao = id && acharFuncao(id) ? id : undefined;
-  const { perguntas, familias } = await carregarPerguntas();
+  const [{ perguntas, familias }, areas] = await Promise.all([carregarPerguntas(), contarAreas()]);
+  const total = totalCadastro(areas);
 
   return (
-    <div className="lp">
+    <div className="in pb lp">
       <PixelMeta />
-      <header className="lp-header">
-        <div className="wrap lp-header-row">
-          <Marca />
-          <Link className="btn btn-ghost btn-sm" href="/empresas">Sou empresa</Link>
-        </div>
-      </header>
+      <TopoPublico />
 
-      <section className="lp-hero-a">
-        <div className="wrap lp-grid-a">
-          <div className="lp-copy">
-            <span className="lp-eyebrow">Para quem trabalha na indústria e na logística</span>
-            <h1 className="display">As indústrias da sua região estão contratando. Deixe elas acharem você.</h1>
-            <p>Cadastre seu perfil grátis. Quando uma empresa se interessar, ela te chama direto no WhatsApp.</p>
-            <Beneficios />
+      <main>
+        <section className="pb-hero pb-hero-candidato">
+          <img className="pb-hero-foto" src="/img/foto-forklift.jpg" alt="" aria-hidden="true" />
+          <div className="wrap pb-hero-in">
+            <span className="in-eyebrow in-eyebrow-claro">Para quem trabalha na indústria e na logística</span>
+            <h1 className="display">Seja encontrado por empresas da sua região. Grátis.</h1>
+            <p className="pb-hero-txt">
+              Indústrias e transportadoras buscam profissionais pelo CEP da vaga. Seu perfil aparece para quem está perto, e a empresa te chama direto no WhatsApp.
+            </p>
+            <div className="in-botoes">
+              <a className="btn btn-lg pb-btn-candidato" href="#cadastro">Criar meu perfil grátis <Seta /></a>
+            </div>
+            {total > 0 && <p className="pb-hero-num"><b>{total.toLocaleString("pt-BR")}</b> profissionais já cadastrados.</p>}
           </div>
-          <FormCandidato funcaoInicial={funcao} perguntas={perguntas} familias={familias} />
-        </div>
-      </section>
+        </section>
 
-      <section className="wrap lp-como">
-        <h2 className="display">Como funciona</h2>
-        <ol>
-          <li><span>1</span><b>Você monta seu perfil</b>Função, cidade, experiência e quando pode começar.</li>
-          <li><span>2</span><b>As empresas encontram você</b>Indústrias da região buscam por função e distância.</li>
-          <li><span>3</span><b>Elas chamam no WhatsApp</b>Sem intermediário e sem pagar nada.</li>
-        </ol>
-      </section>
+        <Passos
+          eyebrow="Como funciona"
+          titulo="3 passos."
+          itens={[
+            { t: "Preencha o cadastro", d: "Função, experiência, cidade e quando pode começar. Leva uns 2 minutos." },
+            { t: "Anexe o currículo", d: "É opcional. A empresa recebe o arquivo junto com o seu contato." },
+            { t: "As empresas da região te encontram", d: "Quem se interessar te chama no WhatsApp. Você decide se responde. Sem custo nenhum." },
+          ]}
+        />
 
-      <section className="wrap lp-faq">
-        <h2 className="display">Dúvidas</h2>
-        <details>
-          <summary>Tenho que pagar alguma coisa?</summary>
-          <p>Não. Para quem procura emprego é grátis, sempre. Quem paga são as empresas.</p>
-        </details>
-        <details>
-          <summary>Quem vê meu telefone?</summary>
-          <p>Só a empresa cadastrada que escolher te chamar. Nas buscas aparecem apenas sua função, cidade e experiência.</p>
-        </details>
-        <details>
-          <summary>Já me cadastrei. Posso atualizar?</summary>
-          <p>Pode. Preencha de novo com o mesmo WhatsApp e seu perfil é atualizado, sem duplicar.</p>
-        </details>
-        <details>
-          <summary>Como saio da Fábrica?</summary>
-          <p>Mande uma mensagem pedindo para sair e a gente tira seu perfil das buscas.</p>
-        </details>
-      </section>
+        <section className="pb-sec">
+          <div className="wrap pb-dupla">
+            <div>
+              <span className="in-eyebrow">Privacidade</span>
+              <h2 className="display pb-h2">Seu telefone não fica público.</h2>
+            </div>
+            <div className="pb-lista">
+              <div><b>Só empresa cadastrada vê seu contato</b><span>WhatsApp, e-mail e currículo só aparecem para a empresa que escolher o seu perfil.</span></div>
+              <div><b>Antes disso, só o lado profissional</b><span>A empresa vê seu primeiro nome, sua cidade, sua função e sua experiência.</span></div>
+              <div><b>Fique quente na busca</b><span>Quem está disponível e com o cadastro em dia aparece primeiro para as empresas.</span></div>
+            </div>
+          </div>
+        </section>
 
-      <footer className="lp-rodape">
-        <div className="wrap">
-          <span>Fábrica de Candidatos · Talentos sob demanda</span>
-          <span>
-            <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/empresas">Sou empresa</Link>
-          </span>
-        </div>
-      </footer>
+        <section className="pb-sec pb-claro" id="cadastro">
+          <div className="wrap pb-form-col">
+            <span className="in-eyebrow">Cadastro grátis</span>
+            <h2 className="display pb-h2">Crie seu perfil profissional.</h2>
+            <FormCandidato funcaoInicial={funcao} perguntas={perguntas} familias={familias} />
+          </div>
+        </section>
+
+        <Duvidas
+          titulo="Dúvidas."
+          itens={[
+            { p: "Tenho que pagar alguma coisa?", r: "Não. Para quem procura emprego é grátis, sempre. Quem paga são as empresas." },
+            { p: "Quem vê meu telefone?", r: "Só a empresa cadastrada que escolher te chamar. Nas buscas aparecem apenas seu primeiro nome, sua função, cidade e experiência." },
+            { p: "Já me cadastrei. Posso atualizar?", r: "Pode. Preencha de novo com o mesmo WhatsApp e seu perfil é atualizado, sem duplicar." },
+            { p: "Como saio da Fábrica?", r: "Mande uma mensagem pedindo para sair e a gente tira seu perfil das buscas." },
+          ]}
+        />
+      </main>
+
+      <RodapePublico />
     </div>
   );
 }
@@ -95,14 +104,4 @@ async function carregarPerguntas() {
     perguntas: (p.data ?? []) as PerguntaVaga[],
     familias: Object.fromEntries((f.data ?? []).map((x) => [x.id, x.familia])) as Record<number, string>,
   };
-}
-
-function Beneficios() {
-  return (
-    <ul className="lp-beneficios">
-      <li><Icon name="check" /> Grátis, sempre</li>
-      <li><Icon name="clock" /> Leva 2 minutos</li>
-      <li><Icon name="lock" /> Seu telefone protegido</li>
-    </ul>
-  );
 }

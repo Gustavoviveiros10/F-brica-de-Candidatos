@@ -1,8 +1,6 @@
-// Converte content/home.html e content/sprite.svg em módulos TS (assim entram no bundle da Vercel).
-import { readFileSync, writeFileSync } from "node:fs";
+// Converte content/sprite.svg em módulo TS (assim entra no bundle da Vercel).
 
 const pares = [
-  ["content/home.html", "lib/content/home.ts", "HOME_HTML"],
   ["content/sprite.svg", "lib/content/sprite.ts", "SPRITE_SVG"],
 ];
 for (const [origem, destino, nome] of pares) {

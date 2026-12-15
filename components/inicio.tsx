@@ -1,69 +1,10 @@
 import Link from "next/link";
-import { Marca } from "@/components/marca";
 import { InicioAreas } from "@/components/inicio-areas";
+import { CANDIDATO, EMPRESA, RodapePublico, Seta, TopoPublico } from "@/components/publico";
+import { NOMES_AREAS, type AreaCadastro } from "@/lib/contagem";
 
 // Página inicial: só apresenta a Fábrica e manda cada público pro seu lado.
 // Empresa -> /empresas (página completa de quem contrata). Candidato -> /sou-profissional (cadastro).
-const EMPRESA = "/empresas";
-const CANDIDATO = "/sou-profissional";
-
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function Topo() {
-  return (
-    <header className="in-topo in-topo-escuro">
-      <div className="wrap in-topo-row">
-        <Marca />
-        <nav className="in-topo-acoes" aria-label="Acesso">
-          <Link className="in-topo-link hide-s" href={EMPRESA}>Sou empresa</Link>
-          <Link className="in-topo-link hide-s" href={CANDIDATO}>Sou candidato</Link>
-          <Link className="btn btn-secondary btn-sm" href="/entrar">Entrar</Link>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-function Rodape() {
-  return (
-    <footer className="rod rod-a">
-      <div className="wrap rod-a-in">
-        <Link className="rod-marca" href="/" aria-label="Fábrica de Candidatos, ir para o início">
-          <span className="rod-logo"><img src="/img/logo_s.png" alt="" /></span>
-          <span className="rod-nome"><b>Fábrica de Candidatos</b></span>
-        </Link>
-        <nav className="rod-links" aria-label="Rodapé">
-          <Link href={EMPRESA}>Para empresas</Link>
-          <Link href={CANDIDATO}>Para candidatos</Link>
-          <Link href="/entrar">Entrar</Link>
-        </nav>
-        <div className="rod-legal">
-          <Link href="/termos">Termos</Link>
-          <Link href="/privacidade">Privacidade</Link>
-          <span>© 2026</span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-export type AreaCadastro = { categoria: string; total: number };
-
-const NOMES_AREAS: Record<string, string> = {
-  producao: "Produção e qualidade",
-  logistica: "Motoristas e logística",
-  empilhadeira: "Empilhadeira e movimentação",
-  manutencao: "Manutenção industrial",
-  ferramentaria: "Ferramentaria e usinagem",
-  solda: "Solda e caldeiraria",
-};
-
 const CONFIANCA: { titulo: string; texto: string }[] = [
   { titulo: "Perfis em dia", texto: "Cada perfil mostra a data do cadastro. Quem não atualiza há mais de 150 dias sai da busca." },
   { titulo: "Ordenados por distância", texto: "Você busca pelo CEP da vaga e vê primeiro quem mora mais perto." },
@@ -75,10 +16,10 @@ const CONFIANCA: { titulo: string; texto: string }[] = [
 
 
 export function Inicio({ areas = [] }: { areas?: AreaCadastro[] }) {
-  const lista = areas.filter((a) => a.total > 0 && NOMES_AREAS[a.categoria]).sort((a, b) => b.total - a.total);
+  const lista = areas;
   return (
     <div className="in in-b">
-      <Topo />
+      <TopoPublico />
       <main>
         <section className="in-b-hero">
           <div className="wrap in-b-grid">
@@ -149,7 +90,7 @@ export function Inicio({ areas = [] }: { areas?: AreaCadastro[] }) {
           </div>
         </section>
       </main>
-      <Rodape />
+      <RodapePublico />
     </div>
   );
 }
