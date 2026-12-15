@@ -9,5 +9,5 @@ export const metadata = {
 
 // Página inicial: só a escolha entre empresa (/empresas) e candidato (/sou-profissional).
 export default function Home() {
-  return <Inicio layout="b" />;
+  return <Inicio />;
 }
