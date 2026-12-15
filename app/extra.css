@@ -412,3 +412,8 @@ header.site-header,header.lp-header{background:#FFFFFF;-webkit-backdrop-filter:n
 .modal-cadastro{position:relative;width:min(520px,100%);text-align:left;color:var(--ink)}
 .modal-cadastro h2{padding-right:44px}
 .modal-cadastro .cad-vitrine{margin-top:4px}
+.modal-cadastro form{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.modal-cadastro .grid2{gap:18px}
+.modal-cadastro .field{gap:8px}
+.modal-cadastro .check{margin-top:2px}
+.modal-cadastro .cad-vitrine{margin-bottom:0}
